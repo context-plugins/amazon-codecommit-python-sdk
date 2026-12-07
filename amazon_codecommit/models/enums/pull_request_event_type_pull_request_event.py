@@ -1,0 +1,26 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class PullRequestEventTypePullRequestEvent(str, Enum):
+    """The type of the pull request event (for example, a status change event (PULL_REQUEST_STATUS_CHANGED) or update
+    event (PULL_REQUEST_SOURCE_REFERENCE_UPDATED))."""
+
+    PULL_REQUEST_CREATED = "PULL_REQUEST_CREATED"
+    PULL_REQUEST_STATUS_CHANGED = "PULL_REQUEST_STATUS_CHANGED"
+    PULL_REQUEST_SOURCE_REFERENCE_UPDATED = "PULL_REQUEST_SOURCE_REFERENCE_UPDATED"
+    PULL_REQUEST_MERGE_STATE_CHANGED = "PULL_REQUEST_MERGE_STATE_CHANGED"
+    PULL_REQUEST_APPROVAL_RULE_CREATED = "PULL_REQUEST_APPROVAL_RULE_CREATED"
+    PULL_REQUEST_APPROVAL_RULE_UPDATED = "PULL_REQUEST_APPROVAL_RULE_UPDATED"
+    PULL_REQUEST_APPROVAL_RULE_DELETED = "PULL_REQUEST_APPROVAL_RULE_DELETED"
+    PULL_REQUEST_APPROVAL_RULE_OVERRIDDEN = "PULL_REQUEST_APPROVAL_RULE_OVERRIDDEN"
+    PULL_REQUEST_APPROVAL_STATE_CHANGED = "PULL_REQUEST_APPROVAL_STATE_CHANGED"
+
+    __str__ = str.__str__
+
+
+PullRequestEventTypePullRequestEventOrStr: TypeAlias = Annotated[
+    PullRequestEventTypePullRequestEvent | str, open_enum_validator(PullRequestEventTypePullRequestEvent)
+]
